@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000027-r2: Wavelet-KAN vs log-domain layer vs MLP, by the structure of the formula (revised version r2)"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-24"
+license: CC-BY-4.0
+# PLACEHOLDER: add `repository-code:` and `doi:` once the public repository and a Zenodo record exist.
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Version 1 reported that formula structure predicts which of a Wavelet-KAN and a log-domain network is better on closed-form regression: Wav-KAN on additive formulas, log-domain network on multiplicative ones. We repeat it with independent tuning draws per arm, 3 tuning seeds, 12 trials, and a new data sample for each of 10 final seeds on nine formulas, with three parameter-matched arms of about 4.5k parameters. The log-domain network wins on 3 of 3 multiplicative formulas (1.9-2.6x lower error ratio of the Wav-KAN) and on all 3 mixed formulas; the Wav-KAN wins on 2 of 3 additive formulas (0.23x and 0.70x) and one is inconclusive. Eight of nine per-formula verdicts agree with version 1, so the finding is replicated, with a weaker additive effect."
+keywords:
+  - "Wav-KAN"
+  - "log-domain layer"
+  - "product units"
+  - "formula structure"
+  - "negative results"
+  - "reproducibility"

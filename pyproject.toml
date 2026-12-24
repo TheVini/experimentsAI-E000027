@@ -1,0 +1,17 @@
+[project]
+name = "e027-additive-vs-multiplicative"
+version = "0.1.0"
+description = "ExperimentsAI E000027: wavelet-KAN vs log-domain layer vs MLP by formula structure"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

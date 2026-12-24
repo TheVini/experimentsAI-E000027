@@ -1,0 +1,16 @@
+{
+ "task": "mul1",
+ "arm": "logmul",
+ "seed": 6,
+ "data_seed": 106,
+ "cfg": {
+  "lr": 0.013145493294013324,
+  "weight_decay": 3.2282527353533434e-06,
+  "head_init_mult": 1.4419511343807587
+ },
+ "val_nrmse": 0.0032810328993946314,
+ "test_nrmse": 0.003289916319772601,
+ "train_seconds": 27.624298189999536,
+ "diverged": false,
+ "params": 4487
+}

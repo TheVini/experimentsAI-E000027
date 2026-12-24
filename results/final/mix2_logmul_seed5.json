@@ -1,0 +1,16 @@
+{
+ "task": "mix2",
+ "arm": "logmul",
+ "seed": 5,
+ "data_seed": 105,
+ "cfg": {
+  "lr": 0.02793781146304253,
+  "weight_decay": 0.00010465749619551873,
+  "head_init_mult": 0.7608637829940215
+ },
+ "val_nrmse": 0.0032855921890586615,
+ "test_nrmse": 0.0032991289626806974,
+ "train_seconds": 23.04104759600159,
+ "diverged": false,
+ "params": 4553
+}

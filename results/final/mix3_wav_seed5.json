@@ -1,0 +1,16 @@
+{
+ "task": "mix3",
+ "arm": "wav",
+ "seed": 5,
+ "data_seed": 105,
+ "cfg": {
+  "lr": 0.028815857639182117,
+  "weight_decay": 0.00010673656294373345,
+  "head_init_mult": 0.28932930714345434
+ },
+ "val_nrmse": 0.011414770036935806,
+ "test_nrmse": 0.010669568553566933,
+ "train_seconds": 58.0631198839983,
+ "diverged": false,
+ "params": 4589
+}

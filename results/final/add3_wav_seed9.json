@@ -1,0 +1,16 @@
+{
+ "task": "add3",
+ "arm": "wav",
+ "seed": 9,
+ "data_seed": 109,
+ "cfg": {
+  "lr": 0.021883712457972163,
+  "weight_decay": 3.1787614396245635e-06,
+  "head_init_mult": 0.12290562192471875
+ },
+ "val_nrmse": 0.0019499233458191156,
+ "test_nrmse": 0.0019112792797386646,
+ "train_seconds": 66.5265951850015,
+ "diverged": false,
+ "params": 4589
+}

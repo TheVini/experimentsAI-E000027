@@ -1,0 +1,7 @@
+arm: logmul
+head_init_mult: 0.8800282570002751
+lr: 0.02663180188636024
+median_val_nrmse: 0.01756708106646935
+task: mix3
+val_nrmse: 0.004529520869255066
+weight_decay: 1.099275041332878e-05

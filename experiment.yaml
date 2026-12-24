@@ -1,0 +1,181 @@
+id: E000027-r2
+title: Wavelet-KAN vs log-domain layer vs MLP, by the structure of the formula (revised version r2)
+slug: additive-vs-multiplicative
+status: concluded
+derived_from: E000027
+techniques:
+- Wav-KAN
+- log-domain multiplicative layer
+- product units
+- formula structure
+references:
+- title: 'KAN-SR: A Kolmogorov-Arnold Network Guided Symbolic Regression Framework (arXiv:2509.10089)'
+  url: https://arxiv.org/pdf/2509.10089
+  reason: multiplicative nodes for KANs
+- title: Modeling Nonlinear Feature Interactions with Product-Unit Residual Networks (arXiv:2606.06861)
+  url: https://www.alphaxiv.org/abs/2606.06861
+  reason: product units
+- title: 'KAN or MLP: A Fairer Comparison (arXiv:2407.16674)'
+  url: https://arxiv.org/pdf/2407.16674
+  reason: matched comparison, KAN wins on formula representation
+- title: Neural Arithmetic Logic Units (arXiv:1808.00508)
+  url: https://arxiv.org/abs/1808.00508
+  reason: log-space multiplication
+- title: A Differentiable Transition Between Additive and Multiplicative Neurons (arXiv:1604.03736)
+  url: https://arxiv.org/pdf/1604.03736
+  reason: hybrid additive-multiplicative neurons
+- title: Neural Power Units (arXiv:2006.01681)
+  url: https://arxiv.org/abs/2006.01681
+  reason: closest learned power/product unit, found in the 2026-12-24 search
+fields:
+- scientific machine learning
+- symbolic regression
+hypothesis:
+  h1: 'Version 1 holds under a stricter protocol: on additive formulas the Wav-KAN has lower test nRMSE than the log-domain
+    network, on multiplicative formulas the log-domain network has lower error than the Wav-KAN, by at least 10% (v1: 3 of
+    3 and 3 of 3).'
+  h0: A difference beyond +-10% is rejected only if TOST at alpha 0.05 shows equivalence; otherwise inconclusive.
+  preregistered_on: '2026-12-23'
+  preregistered_commit: 14187aa
+ers_original_published:
+  value: 2.83
+  published_on: '2026-12-22'
+  corrected_on: '2026-12-22'
+  N: 2.5
+  E: 3.0
+  R: 3.5
+  trl: 3
+  A: 3.0
+  C: 3.5
+  note: 'The value published at conclusion was anchored: the six sub-scores were identical in E000023 and E000026-E000029
+    (N 2.5, E 3.0, R 3.5, TRL 3, A 3.0, C 3.5) although the results differ, so it was not a score of this experiment''s own
+    evidence. It was replaced on 2026-12-22 by the rubric-based score of the same evidence (N, E, A, C as re-scored at the
+    last commit; R 2.5 as in E000001-E000020 because no clean-clone run existed at conclusion). The git history keeps the
+    original.'
+keywords:
+- Wav-KAN
+- log-domain layer
+- product units
+- formula structure
+- negative results
+- reproducibility
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+revision_of:
+  experiment: E000027
+  reason: The nine formulas were designed by the author who wrote the hypothesis, targets are noise-free with a positive domain
+    that favors the log layer, one sample per formula; seeds vary only the initialization.
+pros:
+- Formula structure predicts the winner among Wav-KAN and the log-domain network in both protocols (multiplicative 3 of 3
+  for the log-domain network, additive 2-3 of 3 for the Wav-KAN)
+- The log-domain network is the best arm on all six multiplicative and mixed formulas and cheaper than the Wav-KAN (25 s against
+  64 s per run)
+- Wav-KAN keeps a clear advantage on additive formulas (0.23x the log-domain error on add3)
+cons:
+- 'The additive advantage is weaker than in version 1: add2 is inconclusive and add1 is 0.70x instead of 0.52x'
+- The MLP beats the Wav-KAN on four of nine formulas (the three multiplicative ones are two of them) and the log-domain network
+  loses to the MLP on add3
+- All nine formulas are noise-free, closed form and chosen by the author, with a positive domain that favors the log layer;
+  nothing here transfers to noisy or real data (E000012, E000019)
+potential_benefits: A rule of thumb for choosing between a wavelet-KAN and a log-domain layer from the structure of a known
+  formula; a test bed for equation-structure-aware layers
+conclusion: 'Version 1 is replicated under the stricter protocol (independent tuning draws, 3 tuning seeds, a new data sample
+  for every final seed): the structure of the formula still predicts the winner. On multiplicative formulas the log-domain
+  network beats the Wav-KAN on 3 of 3 (ratio 1.9-2.6x in the Wav-KAN''s error), on additive formulas the Wav-KAN wins on 2
+  of 3 (0.23x, 0.70x) and is inconclusive on the third (0.85x, CI [0.69, 1.04]); 8 of the 9 per-formula verdicts agree with
+  version 1. The log-domain network also wins on all three mixed formulas; the plain MLP is best on none but beats the Wav-KAN
+  on four of nine formulas'
+abstract: 'Version 1 reported that formula structure predicts which of a Wavelet-KAN and a log-domain network is better on
+  closed-form regression: Wav-KAN on additive formulas, log-domain network on multiplicative ones. We repeat it with independent
+  tuning draws per arm, 3 tuning seeds, 12 trials, and a new data sample for each of 10 final seeds on nine formulas, with
+  three parameter-matched arms of about 4.5k parameters. The log-domain network wins on 3 of 3 multiplicative formulas (1.9-2.6x
+  lower error ratio of the Wav-KAN) and on all 3 mixed formulas; the Wav-KAN wins on 2 of 3 additive formulas (0.23x and 0.70x)
+  and one is inconclusive. Eight of nine per-formula verdicts agree with version 1, so the finding is replicated, with a weaker
+  additive effect.'
+concluded_on: '2026-12-24'
+findings:
+- id: F-093
+  kind: positive
+  statement: With independent tuning draws, 3 tuning seeds and a new data sample for each of 10 seeds, the Wav-KAN has lower
+    test nRMSE than the log-domain network on 2 of 3 additive formulas (ratio 0.70 [0.64, 0.78] and 0.23 [0.20, 0.27], Holm
+    p < 0.0001) and is inconclusive on the third (0.85 [0.69, 1.04], Holm p = 0.097); version 1 had 3 of 3 (0.24-0.53x), so
+    the additive advantage is partly replicated and weaker.
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-068
+- id: F-094
+  kind: positive
+  statement: 'On the three multiplicative formulas the log-domain network has lower test nRMSE than the Wav-KAN (Wav-KAN/log-domain
+    ratio 2.60, 1.88, 2.62, all Holm p < 0.0001) and also than the MLP (0.75, 0.40, 0.75 times its error, Holm p <= 0.017);
+    the Wav-KAN is worse than the MLP on two of the three: replicates F-069.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-069
+- id: F-095
+  kind: positive
+  statement: 'On the three mixed formulas (no pre-registered prediction) the log-domain network again has the lowest error:
+    1.55, 1.37 and 2.43 times lower than the Wav-KAN (Holm p <= 0.0002) and 0.80, 0.91 (inconclusive) and 0.58 times the MLP''s
+    error; the MLP is better than the Wav-KAN on mix1 and mix2 (exploratory); replicates F-070.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-070
+ers:
+  conclusion:
+    date: '2026-12-24'
+    N: 2.5
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 3.5
+    justification:
+      N: KAN comparisons, multiplicative KAN nodes and product/power units (Neural Power Units, NMU) exist; the 2026-12-24
+        searches (snippet-level) found no controlled comparison that fixes parameters and tuning while varying formula structure,
+        and mixed evidence on KAN extrapolation and noise. This is also a revision of our own E000027.
+      E: 10 seeds, each on its own data sample, nine formulas in three structures, 12 independent tuning trials per arm with
+        3 tuning seeds, Holm within each family; effects are large (d up to 9); the pre-registered structure prediction is confirmed for multiplicative formulas (3 of 3) and mostly confirmed for additive ones (2 of 3), and 8 of 9 verdicts match version 1. The formulas
+        were chosen by the author who wrote the hypothesis, are noise free and positive-domain, so 4.0 not higher.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 14187aa), data generated from the formulas
+        by seed; about 11.5 h of summed run time on one consumer GPU shared with other jobs; not run from a clean clone, not
+        bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on synthetic formulas.'
+      A: 'Directly usable as a rule of thumb for choosing a layer when the formula structure is known and the data are noise
+        free; practical limit: no evidence for noisy or real data (E000012, E000019 showed no gain) or for larger networks.'
+      C: KANs and product-unit layers remain active topics in 2025-2026.
+    search_queries:
+    - product units neural network integer exponents interpretable formula learning NALU NMU extrapolation
+    - Kolmogorov-Arnold network extrapolation outside training range compared to MLP closed-form regression
+  last_commit:
+    date: '2026-12-24'
+    N: 2.5
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 3.5
+    justification:
+      N: KAN comparisons, multiplicative KAN nodes and product/power units (Neural Power Units, NMU) exist; the 2026-12-24
+        searches (snippet-level) found no controlled comparison that fixes parameters and tuning while varying formula structure,
+        and mixed evidence on KAN extrapolation and noise. This is also a revision of our own E000027.
+      E: 10 seeds, each on its own data sample, nine formulas in three structures, 12 independent tuning trials per arm with
+        3 tuning seeds, Holm within each family; effects are large (d up to 9); the pre-registered structure prediction is confirmed for multiplicative formulas (3 of 3) and mostly confirmed for additive ones (2 of 3), and 8 of 9 verdicts match version 1. The formulas
+        were chosen by the author who wrote the hypothesis, are noise free and positive-domain, so 4.0 not higher.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 14187aa), data generated from the formulas
+        by seed; about 11.5 h of summed run time on one consumer GPU shared with other jobs; not run from a clean clone, not
+        bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on synthetic formulas.'
+      A: 'Directly usable as a rule of thumb for choosing a layer when the formula structure is known and the data are noise
+        free; practical limit: no evidence for noisy or real data (E000012, E000019 showed no gain) or for larger networks.'
+      C: KANs and product-unit layers remain active topics in 2025-2026.
+    search_queries:
+    - product units neural network integer exponents interpretable formula learning NALU NMU extrapolation
+    - Kolmogorov-Arnold network extrapolation outside training range compared to MLP closed-form regression
